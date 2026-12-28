@@ -27,6 +27,7 @@ pub fn supported_ports_for(channels: u16) -> Vec<OutputPort> {
 fn cpal_open_stream(
     device_name: &str,
     target_rate: u32,
+    min_channels: usize,
     shared: Arc<Mutex<Playback>>,
 ) -> Result<(cpal::Stream, usize), String> {
     let host = cpal::default_host();
@@ -43,21 +44,25 @@ fn cpal_open_stream(
     let chosen = device
         .supported_output_configs()
         .ok()
-        .and_then(|mut configs| {
-            configs.find_map(|range| {
-                if range.channels() >= 2
-                    && range.min_sample_rate().0 <= target_rate
-                    && range.max_sample_rate().0 >= target_rate
-                    && matches!(
-                        range.sample_format(),
-                        cpal::SampleFormat::F32 | cpal::SampleFormat::I16
-                    )
-                {
-                    Some(range.with_sample_rate(cpal::SampleRate(target_rate)))
-                } else {
-                    None
-                }
-            })
+        .and_then(|configs| {
+            let list: Vec<_> = configs.collect();
+            let pick = |req_ch: u16| {
+                list.iter().find_map(|range| {
+                    if range.channels() >= req_ch
+                        && range.min_sample_rate().0 <= target_rate
+                        && range.max_sample_rate().0 >= target_rate
+                        && matches!(
+                            range.sample_format(),
+                            cpal::SampleFormat::F32 | cpal::SampleFormat::I16
+                        )
+                    {
+                        Some(range.with_sample_rate(cpal::SampleRate(target_rate)))
+                    } else {
+                        None
+                    }
+                })
+            };
+            pick(min_channels as u16).or_else(|| pick(2))
         })
         .unwrap_or(default_cfg);
 
@@ -349,7 +354,7 @@ mod platform {
             if full_gain {
                 return Err("Max hardware gain requires exclusive mode on this output.".into());
             }
-            let (stream, actual_ch) = cpal_open_stream(&info.name, rate, shared)?;
+            let (stream, actual_ch) = cpal_open_stream(&info.name, rate, min_channels as usize, shared)?;
             if actual_ch < min_channels as usize {
                 return Err(format!("Selected port needs {min_channels} channels."));
             }
@@ -583,7 +588,7 @@ mod platform {
             shared: Arc<Mutex<Playback>>,
         ) -> Result<Self, String> {
             let min_channels = pair.0.max(pair.1) + 1;
-            let (stream, actual_ch) = cpal_open_stream(&info.name, rate, shared)?;
+            let (stream, actual_ch) = cpal_open_stream(&info.name, rate, min_channels, shared)?;
             if actual_ch < min_channels {
                 return Err(format!("Selected port needs {min_channels} channels."));
             }
