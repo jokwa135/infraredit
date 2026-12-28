@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Frontend build output
+dist/
+dist-release/
+
+# Rust / Tauri build output
+src-tauri/target/
+*.pdb
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/

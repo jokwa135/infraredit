@@ -1,0 +1,162 @@
+name: Release & Cross-Platform Build
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (e.g. v1.0.0)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  test-cross-platform:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install Linux audio and GTK dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf libasound2-dev
+      - name: Install frontend dependencies and build
+        run: |
+          npm ci
+          npx tsc --noEmit
+          npm run build
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Run Rust tests
+        working-directory: src-tauri
+        run: cargo test --lib
+
+  windows-release:
+    needs: test-cross-platform
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Resolve version
+        id: ver
+        shell: pwsh
+        run: |
+          $tag = if ("${{ github.event_name }}" -eq "workflow_dispatch" -and "${{ inputs.tag }}") { "${{ inputs.tag }}" } else { "${{ github.ref_name }}" }
+          $v = $tag.TrimStart('v')
+          if ($v -notmatch '^\d') { $v = (Select-String -Path src-tauri/Cargo.toml -Pattern '^version = "(.+)"').Matches[0].Groups[1].Value }
+          echo "tag=$tag" >> $env:GITHUB_OUTPUT
+          echo "version=$v" >> $env:GITHUB_OUTPUT
+      - name: Build frontend
+        run: |
+          npm ci
+          npm run build
+      - name: Build Windows release binary
+        working-directory: src-tauri
+        run: cargo build --release --features custom-protocol
+      - name: Package portable ZIP and Inno Setup installer
+        shell: pwsh
+        run: |
+          choco install innosetup -y --no-progress
+          $env:PATH += ';C:\Program Files (x86)\Inno Setup 6'
+          .\installer\build-win-dist.ps1 -Version "${{ steps.ver.outputs.version }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: infraredit-windows-x64
+          path: |
+            dist/INFRAREDit-Setup-*.exe
+            dist/infraredit-*-win-x64.zip
+            dist/SHA256SUMS.txt
+      - name: Attach Windows artifacts to GitHub Release
+        if: startsWith(steps.ver.outputs.tag, 'v')
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.ver.outputs.tag }}
+          name: INFRAREDit ${{ steps.ver.outputs.tag }}
+          draft: false
+          prerelease: false
+          make_latest: true
+          files: |
+            dist/INFRAREDit-Setup-*.exe
+            dist/infraredit-*-win-x64.zip
+            dist/SHA256SUMS.txt
+
+  linux-release:
+    needs: test-cross-platform
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install Linux dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf libasound2-dev
+      - name: Build frontend
+        run: |
+          npm ci
+          npm run build
+      - name: Install Tauri CLI and build deb + AppImage
+        run: |
+          cargo install tauri-cli --version "^2" --locked
+          cargo tauri build --bundles deb,appimage
+      - uses: actions/upload-artifact@v4
+        with:
+          name: infraredit-linux-x64
+          path: |
+            src-tauri/target/release/bundle/deb/*.deb
+            src-tauri/target/release/bundle/appimage/*.AppImage
+      - name: Attach Linux artifacts to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          files: |
+            src-tauri/target/release/bundle/deb/*.deb
+            src-tauri/target/release/bundle/appimage/*.AppImage
+
+  macos-release:
+    needs: test-cross-platform
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Build frontend
+        run: |
+          npm ci
+          npm run build
+      - name: Install Tauri CLI and build dmg
+        run: |
+          cargo install tauri-cli --version "^2" --locked
+          cargo tauri build --bundles dmg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: infraredit-macos
+          path: src-tauri/target/release/bundle/dmg/*.dmg
+      - name: Attach macOS artifacts to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          files: src-tauri/target/release/bundle/dmg/*.dmg

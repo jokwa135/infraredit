@@ -1,0 +1,42 @@
+[package]
+name = "infraredit"
+version = "1.0.0"
+description = "INFRAREDit — Universal IR remote over any 3.5mm audio jack"
+authors = ["jokwa135"]
+license = "MIT"
+repository = "https://github.com/jokwa135/infraredit"
+edition = "2021"
+rust-version = "1.77.2"
+
+[lib]
+name = "infraredit_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+cpal = "0.15"
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.54", features = [
+    "Win32_Media_Audio",
+    "Win32_Media_Audio_Endpoints",
+    "Win32_Media_KernelStreaming",
+    "Win32_System_Com",
+    "Win32_System_Com_StructuredStorage",
+    "Win32_UI_Shell_PropertiesSystem",
+] }
+
+[features]
+custom-protocol = ["tauri/custom-protocol"]
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true

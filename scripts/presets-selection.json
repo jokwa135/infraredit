@@ -1,0 +1,272 @@
+{
+  "remotes": [
+    {
+      "id": "panasonic-a75c2454",
+      "source": "https://electromotiveforces.blogspot.com/2012/05/panasonic-ir-remote-control-protocol.html",
+      "protocol": "Panasonic A75C2454",
+      "brand": "Panasonic",
+      "name": "Panasonic CW-XC104VPH AC",
+      "model": "A75C2454 remote · Mode, Fan speed, Timer, Powerful",
+      "category": "Climate",
+      "tags": [
+        "Climate",
+        "Window unit",
+        "Best match"
+      ],
+      "description": "Key codes from a published analysis of the Panasonic A75C2454 remote, whose keys match this unit's panel. The Power code is the table's one unlabelled key, so it is inferred.",
+      "manual": [
+        {
+          "name": "Power",
+          "code": "35358686"
+        },
+        {
+          "name": "Mode",
+          "code": "33339191"
+        },
+        {
+          "name": "Fan speed",
+          "code": "33339292"
+        },
+        {
+          "name": "Temp up",
+          "code": "33339393"
+        },
+        {
+          "name": "Temp down",
+          "code": "33339494"
+        },
+        {
+          "name": "Timer",
+          "code": "33339595"
+        },
+        {
+          "name": "Set / Cancel",
+          "code": "33339696"
+        },
+        {
+          "name": "Air swing",
+          "code": "33339797"
+        },
+        {
+          "name": "Powerful",
+          "code": "30308080"
+        }
+      ],
+      "installed": true
+    },
+    {
+      "id": "panasonic-window-ac",
+      "installed": false,
+      "file": "D:/AI/Temp/tmp/ir-codes/home.json",
+      "index": 0,
+      "brand": "Panasonic",
+      "name": "Panasonic window AC, alternative",
+      "model": "A75C4187 remote · CW-XN / CW-XV window units",
+      "category": "Climate",
+      "tags": [
+        "Climate",
+        "Alternative"
+      ],
+      "description": "Key presses captured from a different Panasonic window-unit remote (A75C4187, CW-XN / CW-XV units). Try it if the CW-XC104VPH remote does nothing."
+    },
+    {
+      "id": "lg-tv",
+      "installed": true,
+      "file": "D:/AI/Temp/tmp/ir-codes/av.json",
+      "index": 1,
+      "skip": "^unknown$|^\\d$|^(red|green|yellow|blue)$",
+      "limit": 36,
+      "brand": "LG",
+      "name": "LG TV",
+      "model": "AKB75675311 remote · standard LG TV codes",
+      "category": "TV",
+      "tags": [
+        "TV",
+        "Standard LG codes"
+      ],
+      "description": "LG televisions share one code set across models, so these should work on most LG TVs."
+    },
+    {
+      "id": "strong-android-box",
+      "installed": true,
+      "file": "D:/AI/Temp/tmp/ir-codes/av.json",
+      "index": 9,
+      "brand": "Strong",
+      "name": "Strong Android TV box",
+      "model": "TVD221 remote · Android box with Netflix / YouTube keys",
+      "category": "TV",
+      "tags": [
+        "TV box",
+        "Closest match"
+      ],
+      "description": "The only Strong Android-box remote in the public databases. Your exact model is not listed, so this is the closest match."
+    },
+    {
+      "id": "strong-rcu-z400n",
+      "file": "D:/AI/Temp/tmp/ir-codes/av.json",
+      "index": 7,
+      "skip": "^unknown$|^\\d$",
+      "limit": 30,
+      "brand": "Strong",
+      "name": "Strong box, alternative 1",
+      "model": "RCU-Z400N remote",
+      "category": "TV",
+      "tags": [
+        "TV box",
+        "Alternative"
+      ],
+      "description": "Another Strong remote. Try it if the Android TV box remote does nothing."
+    },
+    {
+      "id": "strong-srt8540",
+      "file": "D:/AI/Temp/tmp/ir-codes/av.json",
+      "index": 19,
+      "skip": "^unknown$|^\\d$",
+      "limit": 30,
+      "brand": "Strong",
+      "name": "Strong box, alternative 2",
+      "model": "SRT 8540 remote",
+      "category": "TV",
+      "tags": [
+        "TV box",
+        "Alternative"
+      ],
+      "description": "Strong SRT 8540 set-top box remote. Try it if the others do nothing."
+    },
+    {
+      "id": "jbl-sb-series",
+      "installed": true,
+      "file": "D:/AI/Temp/tmp/ir-codes/av.json",
+      "index": 29,
+      "brand": "JBL",
+      "name": "JBL soundbar",
+      "model": "SB-Series remote · SB250 not listed by name",
+      "category": "Audio",
+      "tags": [
+        "Soundbar",
+        "Closest match"
+      ],
+      "description": "JBL SB-Series soundbar remote. The SB250 is not listed by name in the public databases; this is the closest match."
+    },
+    {
+      "id": "jbl-sb150",
+      "file": "D:/AI/Temp/tmp/ir-codes/av.json",
+      "index": 24,
+      "brand": "JBL",
+      "name": "JBL soundbar, alternative",
+      "model": "Cinema SB150 remote",
+      "category": "Audio",
+      "tags": [
+        "Soundbar",
+        "Alternative"
+      ],
+      "description": "JBL Cinema SB150 remote. Try it if the SB-Series remote does nothing."
+    },
+    {
+      "id": "sony-dock",
+      "installed": true,
+      "file": "D:/AI/Temp/tmp/ir-codes/av.json",
+      "index": 30,
+      "brand": "Sony",
+      "name": "Sony speaker dock",
+      "model": "SRS-GU10iP remote · sibling of the SRS-GD50iP",
+      "category": "Audio",
+      "frequency": 40,
+      "tags": [
+        "Speaker dock",
+        "Closest match"
+      ],
+      "description": "Remote for the Sony SRS-GU10iP dock, from the same family as the SRS-GD50iP. Your exact model is not listed."
+    },
+    {
+      "id": "sony-audio-system",
+      "file": "D:/AI/Temp/tmp/ir-codes/av.json",
+      "index": 31,
+      "limit": 29,
+      "brand": "Sony",
+      "name": "Sony audio system, alternative",
+      "model": "RM-AMU009 remote",
+      "category": "Audio",
+      "frequency": 40,
+      "tags": [
+        "Audio",
+        "Alternative"
+      ],
+      "description": "Sony audio-system remote. Try it if the speaker dock remote does nothing."
+    },
+    {
+      "id": "led-44-key",
+      "installed": true,
+      "file": "D:/AI/Temp/tmp/ir-codes/home.json",
+      "index": 8,
+      "limit": 44,
+      "brand": "Generic",
+      "name": "LED lamp, 44-key remote",
+      "model": "Generic 44-key RGB remote",
+      "category": "Lighting",
+      "tags": [
+        "Lighting",
+        "Generic"
+      ],
+      "description": "The common 44-key remote that ships with RGB lamps and strips. Brand unknown, so this is a generic set."
+    },
+    {
+      "id": "led-24-key",
+      "file": "D:/AI/Temp/tmp/ir-codes/home.json",
+      "index": 11,
+      "brand": "Generic",
+      "name": "LED lamp, 24-key remote",
+      "model": "Generic 24-key RGB remote",
+      "category": "Lighting",
+      "tags": [
+        "Lighting",
+        "Generic",
+        "Alternative"
+      ],
+      "description": "The common 24-key RGB remote. Try it if the 44-key set does nothing."
+    },
+    {
+      "id": "led-8-key",
+      "file": "D:/AI/Temp/tmp/ir-codes/home.json",
+      "index": 12,
+      "brand": "Generic",
+      "name": "LED lamp, 8-key remote",
+      "model": "Generic 8-key LED remote",
+      "category": "Lighting",
+      "tags": [
+        "Lighting",
+        "Generic",
+        "Alternative"
+      ],
+      "description": "A small generic LED remote: on, off, four colours, flash and strobe."
+    },
+    {
+      "id": "humidifier-levoit",
+      "file": "D:/AI/Temp/tmp/ir-codes/home.json",
+      "index": 15,
+      "brand": "Levoit",
+      "name": "Humidifier, Levoit",
+      "model": "Levoit humidifier remote",
+      "category": "Other",
+      "tags": [
+        "Humidifier",
+        "Brand guess"
+      ],
+      "description": "Levoit humidifier remote. Your humidifier's brand is unknown, so this only works if it is a Levoit or a clone."
+    },
+    {
+      "id": "humidifier-homedics",
+      "file": "D:/AI/Temp/tmp/ir-codes/home.json",
+      "index": 16,
+      "brand": "Homedics",
+      "name": "Humidifier, Homedics",
+      "model": "Homedics humidifier remote",
+      "category": "Other",
+      "tags": [
+        "Humidifier",
+        "Brand guess"
+      ],
+      "description": "Homedics humidifier remote. Only works if your humidifier is a Homedics or a clone."
+    }
+  ]
+}
